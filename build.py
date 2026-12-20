@@ -9,6 +9,9 @@ import json
 import os
 
 SITE = "https://www.thenomyogurt.com"
+# Path prefix for links. "/nom-site" while previewing at tonghiuting-hash.github.io/nom-site/.
+# Set to "" once the thenomyogurt.com domain points at GitHub Pages, then rebuild.
+BASE = "/nom-site"
 NAME = "NOM Yogurt & Home Ideas"
 ADDRESS = "臺北市中正區杭州南路一段11巷4號1樓"
 HOURS = "週三～週日 11:00–19:00（週一、週二公休）"
@@ -309,6 +312,9 @@ footer{border-top:1px solid var(--line);background:#fff;padding:28px 5vw;text-al
 
 
 def write(rel, text):
+    if BASE and rel.endswith(".html"):
+        for a in ('href="/', 'src="/', 'url=/'):
+            text = text.replace(a, a[:-1] + BASE + "/")
     p = os.path.join("docs", rel.lstrip("/"))
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "w", encoding="utf-8") as f:

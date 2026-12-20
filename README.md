@@ -11,6 +11,8 @@ Online reservation stays on the existing iChef link; the contact form is replace
 
 ## Before switching the domain
 
+- Preview: https://tonghiuting-hash.github.io/nom-site/ . When thenomyogurt.com points here, set `BASE = ""` in `build.py`, rebuild and push.
+
 - Old Wix URLs (`/aboutNOMYogurt/`, `/home-1-1/`, …) have stub pages that redirect with a canonical tag. GitHub Pages cannot send real 301s.
 - Store, Wix Bookings, events, members and blog are not included; they stay on Wix until replaced.
 - Photos and brand assets are owned by the shop. Decide a license for them before making the repository public.
